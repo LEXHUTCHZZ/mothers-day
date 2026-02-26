@@ -1,25 +1,24 @@
-'use client'
+"use client"
 
-import Head from 'next/head'
-import { useEffect } from 'react'
-import Slideshow from '../components/slideshow'
+import { AppShell } from "@/components/app-shell"
+import { HeroSection } from "@/components/hero-section"
+import { OverviewSection } from "@/components/overview-section"
+import { Footer } from "@/components/footer"
 
-export default function Home() {
-  useEffect(() => {
-    import('../utils/fireworks')
-  }, [])
-
+function HomePage() {
   return (
     <>
-      <Head>
-        <title>Happy Mother's Day</title>
-      </Head>
-      <div className="container">
-        <h1>Happy Mother’s Day, Mom! ❤️</h1>
-        <p>You mean the world to me. Enjoy this little surprise.</p>
-        <Slideshow />
-        <canvas id="fireworks"></canvas>
-      </div>
+      <HeroSection />
+      <OverviewSection />
+      <Footer />
     </>
+  )
+}
+
+export default function Page() {
+  return (
+    <AppShell>
+      <HomePage />
+    </AppShell>
   )
 }
